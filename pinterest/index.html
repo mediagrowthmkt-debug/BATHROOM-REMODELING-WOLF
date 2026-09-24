@@ -1388,6 +1388,31 @@
             }
         }
     </style>
+<script>
+/* Wolf: verificação humana sem reCAPTCHA visível (campo escondido + tempo mínimo). O n8n aceita o lead com
+   manual_human_check só quando o campo escondido está vazio e o formulário ficou aberto 3 s ou mais. */
+(function () {
+  var t0 = Date.now();
+  function addHoneypot() {
+    document.querySelectorAll('form').forEach(function (f) {
+      if (f.querySelector('input[name="wolf_hp_x7"]')) return;
+      var i = document.createElement('input');
+      i.type = 'text'; i.name = 'wolf_hp_x7'; i.tabIndex = -1; i.autocomplete = 'off';
+      i.setAttribute('aria-hidden', 'true');
+      i.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0;';
+      f.appendChild(i);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addHoneypot); else addHoneypot();
+  window.wolfHumanCheck = function () {
+    var hp = '';
+    document.querySelectorAll('input[name="wolf_hp_x7"]').forEach(function (i) { if (i.value) hp = i.value; });
+    var el = Date.now() - t0, out = {honeypot: hp, form_elapsed_ms: el};
+    if (!hp && el >= 3000) { out.manual_human_check = true; out.human_validation_method = 'manual_checkbox_fallback'; }
+    return out;
+  };
+})();
+</script>
 </head>
 <body>
     
@@ -2009,6 +2034,7 @@
 
         // Função para enviar dados ao webhook
         async function sendToWebhook(formData) {
+            formData = Object.assign({}, formData, window.wolfHumanCheck ? window.wolfHumanCheck() : {});
             const webhookUrl = 'https://mediagrowth-n8n.63kuy3.easypanel.host/webhook/53d5ad38-b5b8-496a-ab98-b204a15068a9';
             
             try {
