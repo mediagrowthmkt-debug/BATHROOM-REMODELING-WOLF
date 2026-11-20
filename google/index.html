@@ -17,7 +17,41 @@
       gtag('js', new Date());
 
       gtag('config', 'AW-16525015107');
+      gtag('config', 'G-F1Z5VEGBBJ', {
+        page_title: document.title,
+        page_location: window.location.href,
+        send_page_view: true
+      });
+      window.wolfTrackGoogleLead = function(source, extra) {
+        var params = Object.assign({
+          send_to: 'AW-16525015107/_FGsCODO8OkbEMPw3sc9',
+          value: 1.0,
+          currency: 'USD',
+          event_category: 'lead',
+          event_label: source,
+          lead_source: source,
+          page_name: 'Bathroom Remodeling | Wolf Carpenters',
+          page_location: window.location.href
+        }, extra || {});
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', params);
+          gtag('event', source, params);
+        }
+      };
     </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "w1bhsrq9sb");
+    </script>
+
+    <!-- HighLevel Call Tracking (pool 'Ligação - Google Ads', igual à Additions) -->
+    <script src="https://backend.leadconnectorhq.com/appengine/loc/xZgZbZ25TgMXr6HsImkO/pool/hyEwFNyjGgwjhY1gNhZR/number_pool.js"></script>
+    <script src="https://backend.leadconnectorhq.com/appengine/js/user_session.js"></script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -1418,7 +1452,20 @@
                 padding: 10px 20px;
                 font-size: 0.9rem;
             }
-        }        /* Smooth Scroll */
+        }
+        .nav-actions { display: flex; align-items: center; gap: 18px; }
+        .nav-phone { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-color); text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+        .nav-phone:hover { color: #fff; }
+        .nav-phone__icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
+        .form-call { text-align: center; margin-top: 22px; font-family: 'Montserrat', sans-serif; font-size: 1rem; color: inherit; }
+        .form-call a { color: var(--primary-color); font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .form-call a:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            .nav-actions { gap: 10px; }
+            .nav-phone { width: 40px; height: 40px; justify-content: center; border: 2px solid var(--primary-color); border-radius: 50%; }
+            .nav-phone__num { display: none; }
+        }
+        /* Smooth Scroll */
         html {
             scroll-behavior: smooth;
         }
@@ -1473,7 +1520,10 @@
             <div class="logo">
                 <img src="../0 - Brand Logo/brand-logo-wolfcarpenters.png" alt="Wolf Carpenters Logo">
             </div>
-            <a href="#contact-form" class="nav-cta">Start Your Journey</a>
+            <div class="nav-actions">
+                <a href="tel:+17813364594" class="nav-phone" aria-label="Call Wolf Carpenters"><svg class="nav-phone__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.5 11.5 0 003.61.58 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.26.2 2.49.58 3.61a1 1 0 01-.25 1.01l-2.21 2.17z"/></svg><span class="nav-phone__num">(781) 336-4594</span></a>
+                <a href="#contact-form" class="nav-cta">Start Your Journey</a>
+            </div>
         </div>
     </nav>
 
@@ -1491,7 +1541,7 @@
             <div class="hero-text">
                 <p class="hero-tagline" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px;">BATHROOM REMODELING</p>
                 <h1>Your bathroom renovation starts with <span class="typewriter" id="typewriter">one decision</span></h1>
-                <p>Wolf Carpenters transforms ordinary bathrooms into peaceful, spacious retreats—expertly crafted spaces where you can relax and disconnect from the day. Professional bathroom remodeling with 10+ years of proven excellence.</p>
+                <p>Wolf Carpenters transforms ordinary bathrooms into peaceful, spacious retreats: expertly crafted spaces where you can relax and disconnect from the day. Professional bathroom remodeling with 10+ years of proven excellence.</p>
                 <div class="hero-badges">
                     <div class="badge">
                         <span class="badge-icon">⭐</span>
@@ -1529,9 +1579,9 @@
                         <label for="hero-bathroom-type">What's the main goal for your bathroom renovation? *</label>
                         <select id="hero-bathroom-type" name="bathroom-type" required>
                             <option value="">Select your renovation goal</option>
-                            <option value="full-remodel">Full remodel – new layout, tiles, and fixtures</option>
-                            <option value="partial-upgrade">Partial upgrade – vanity, shower, or flooring</option>
-                            <option value="not-sure">Not sure yet – I'd like some guidance</option>
+                            <option value="full-remodel">Full remodel: new layout, tiles, and fixtures</option>
+                            <option value="partial-upgrade">Partial upgrade: vanity, shower, or flooring</option>
+                            <option value="not-sure">Not sure yet: I'd like some guidance</option>
                         </select>
                     </div>
                     <button type="submit" class="submit-button">Begin Your Journey</button>
@@ -1544,7 +1594,7 @@
     <section class="before-after-section" id="transformations">
         <div class="container">
             <h2 class="section-title">Professional Bathroom <span style="color: var(--primary-color);">Transformation</span></h2>
-            <p class="section-subtitle">Expert bathroom remodeling that transforms outdated spaces into beautiful, functional retreats. See the quality of Wolf Carpenters' craftsmanship—this could be your bathroom next.</p>
+            <p class="section-subtitle">Expert bathroom remodeling that transforms outdated spaces into beautiful, functional retreats. See the quality of Wolf Carpenters' craftsmanship. This could be your bathroom next.</p>
             <div class="comparison-container fade-in">
                 <div class="image-slider-container" id="imageSlider">
                     <img src="../2 - Before and After Transformation/after-bathroom-renovated.webp" alt="Bathroom After Renovation" class="img-after" loading="lazy" decoding="async">
@@ -1565,7 +1615,7 @@
     <section class="portfolio-section" id="portfolio">
         <div class="container">
             <h2 class="section-title">Our <span style="color: var(--primary-color);">Bathroom Remodeling</span> Portfolio</h2>
-            <p class="section-subtitle">Every bathroom renovation by Wolf Carpenters combines expert craftsmanship with thoughtful design. See how we create spaces that are both beautiful and functional—perfect for relaxation and daily comfort.</p>
+            <p class="section-subtitle">Every bathroom renovation by Wolf Carpenters combines expert craftsmanship with thoughtful design. See how we create spaces that are both beautiful and functional, perfect for relaxation and daily comfort.</p>
             <div class="portfolio-grid fade-in">
                 <!-- Portfolio Images -->
                 <div class="portfolio-item">
@@ -1710,8 +1760,8 @@
                 <div class="team-text">
                     <span class="family-badge">🏡 Family-Owned Since 2015</span>
                     <h2>The <span style="color: var(--primary-color);">Wolf Family</span> Behind Your Peaceful Retreat</h2>
-                    <p><strong>We’re not just contractors—we’re a family business.</strong> For over 10 years, Wolf has transformed bathrooms with the same care we'd give our own home.</p>
-                    <p>From a small family carpentry shop to a complete team of specialists, each project is treated as if it were for family—because our clients become part of the Wolf family.</p>
+                    <p><strong>We’re not just contractors. We’re a family business.</strong> For over 10 years, Wolf has transformed bathrooms with the same care we'd give our own home.</p>
+                    <p>From a small family carpentry shop to a complete team of specialists, each project is treated as if it were for family, because our clients become part of the Wolf family.</p>
                     <p><strong>When you choose Wolf, you receive tradition, craftsmanship, and personal commitment to your comfort and well-being.</strong></p>
                     <p style="color: var(--primary-color); font-weight: 600; font-size: 1.15rem;">Your bathroom deserves to be renewed by people who truly care.</p>
                     
@@ -1743,7 +1793,7 @@
         <div class="container">
             <div class="reviews-header">
                 <h2>Massachusetts' Top-Rated <span style="color: var(--primary-color);">Bathroom Remodeling</span> Experts</h2>
-                <p class="section-subtitle">Don’t just take our word for it—see what our bathroom renovation clients have to say</p>
+                <p class="section-subtitle">Don’t just take our word for it. See what our bathroom renovation clients have to say</p>
                 
                 <div class="google-rating">
                     <div class="rating-score">5.0</div>
@@ -1947,15 +1997,15 @@
                         <div class="radio-group">
                             <div class="radio-option">
                                 <input type="radio" id="full-remodel" name="renovation-goal" value="full-remodel" required>
-                                <label for="full-remodel">Full remodel – new layout, tiles, and fixtures</label>
+                                <label for="full-remodel">Full remodel: new layout, tiles, and fixtures</label>
                             </div>
                             <div class="radio-option">
                                 <input type="radio" id="partial-upgrade" name="renovation-goal" value="partial-upgrade">
-                                <label for="partial-upgrade">Partial upgrade – vanity, shower, or flooring</label>
+                                <label for="partial-upgrade">Partial upgrade: vanity, shower, or flooring</label>
                             </div>
                             <div class="radio-option">
                                 <input type="radio" id="not-sure" name="renovation-goal" value="not-sure">
-                                <label for="not-sure">Not sure yet – I’d like some guidance</label>
+                                <label for="not-sure">Not sure yet: I’d like some guidance</label>
                             </div>
                         </div>
                     </div>
@@ -1964,6 +2014,7 @@
                         By submitting this form, you agree to our <a href="#privacy">Privacy Policy</a> and <a href="#terms">Terms of Service</a>. We respect your privacy and will never share your information with third parties. You may receive updates about your bathroom project via email or phone.
                     </div>
                 </form>
+                <p class="form-call">Prefer to talk? <a href="tel:+17813364594">Call (781) 336-4594</a></p>
             </div>
         </div>
     </section>
@@ -1980,7 +2031,7 @@
     <!-- Floating Widget -->
     <div class="floating-widget">
         <span class="widget-tooltip" id="widgetTooltip">Call us now.</span>
-        <a href="#contact-form" class="widget-button" aria-label="Contact Us">
+        <a href="tel:+17813364594" class="widget-button" aria-label="Call Wolf Carpenters">
             <span class="widget-icon">📞</span>
         </a>
     </div>
@@ -2274,5 +2325,26 @@
       if(document.readyState==='complete') later(); else window.addEventListener('load',later);
     })();
     </script>
+    <!-- Ligação: conversão do Google Ads (mesmo label da Additions) + Meta Lead -->
+    <script>
+    (function(){
+        function trackCallClick(){
+            if(typeof window.wolfTrackGoogleLead === 'function'){
+                window.wolfTrackGoogleLead('phone_call_click', { phone_number: '+17813364594' });
+            } else if(typeof gtag === 'function') {
+                gtag('event', 'phone_call_click', { event_category: 'lead', event_label: 'phone_call_click', phone_number: '+17813364594' });
+            }
+            if(typeof fbq === 'function'){
+                fbq('track', 'Lead', { content_name: 'Bathroom Remodeling Phone Call' });
+            }
+        }
+        function init(){
+            document.querySelectorAll('a[href^="tel:"]').forEach(function(el){ el.addEventListener('click', trackCallClick); });
+        }
+        if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+    })();
+    </script>
+    <script>window.MG_CONV_CFG = { estimate: 'a[href="#contact-form"], [data-cta="free_estimate"]', form: '#heroForm' };</script>
+    <script src="../mg-analytics.js" defer></script>
 </body>
 </html>
